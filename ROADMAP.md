@@ -2,7 +2,9 @@
 
 # 🗺️ ROADMAP - GUIA DO AVENTUREIRO
 
-**Última Atualização:** 19/02/2026
+> **Direção atual — Web-first:** a primeira entrega pública será web. Mobile continua no mesmo código compartilhado, mas entra depois da validação web. Preços e limites não devem ser usados até serem consolidados em uma única configuração.
+
+**Última Atualização:** 26/11/2026
 **Versão Atual:** v1.0.6
 
 ## 📋 STATUS GERAL
@@ -487,8 +489,8 @@
 **Backend:**
 
 - ✅ Modelo Subscription com histórico e limites
-- ✅ 3 planos: Free, Premium, Pro
-- ✅ Configuração de limites em plans.js
+- ✅ Planos Free e Premium definidos como direção do MVP
+- ✅ Limites centralizados em configuração técnica
 - ✅ Controller de subscriptions completo
 - ✅ Middleware checkLimits integrado
 - ✅ Contadores mensais e totais
@@ -812,13 +814,13 @@
 **Tempo estimado:** 1-2 semanas
 **Impacto:** CRÍTICO
 
-**Tarefas:**
+**Tarefas web-first:**
 
-- [ ] Build iOS via EAS (TestFlight)
-- [ ] Build Android via EAS (Google Play Beta)
-- [ ] Testes em dispositivos reais
-- [ ] Correção de bugs encontrados
-- [ ] Coletar feedback de 50-100 beta testers
+- [ ] Publicar versão web em domínio próprio
+- [ ] Testar Chrome, Firefox, Safari e layouts responsivos
+- [ ] Corrigir bugs encontrados no navegador
+- [ ] Coletar feedback de visitantes reais
+- [ ] Validar Stripe, links públicos e conversão
 
 **Status:** 📋 Próxima etapa
 
@@ -893,11 +895,12 @@
 
 **Status:** Sistema de subscription completo, aguardando ativação Stripe
 
-**Planos Implementados:**
+**Direção atual dos planos:**
 
-- ✅ Free: 5 roteiros, 10 AI requests, 5 fotos
-- ✅ Premium: 20 roteiros, 50 AI requests, 20 fotos - R$ 9,90/mês
-- ✅ Pro: Ilimitado - R$ 19,90/mês
+- ✅ Free: limite mensal de gerações e roteiros ativos
+- ✅ Premium: franquia maior e recursos adicionais
+- ⏳ Pro foi adiado; não será exibido no lançamento inicial
+- ⏳ Preço e limites finais serão consolidados em uma única fonte antes do go-live
 
 **Próximos passos:**
 
@@ -1022,54 +1025,54 @@
 
 ---
 
-### **MAR/2026: Beta Testing** 📋 EM PLANEJAMENTO
+### **NOV/2026: Beta Web** 📋 EM EXECUÇÃO
 
-- [ ] Build iOS/Android via EAS
-- [ ] Lançar versão beta (TestFlight/Play Store Beta)
-- [ ] Coletar feedback de 50-100 beta testers
-- [ ] Implementar melhorias críticas
-- [ ] Configurar Stripe e ativar pagamentos
-- [ ] Landing page + SEO
+- [ ] Publicar versão web em domínio próprio
+- [ ] Configurar CORS, Stripe live e links públicos
+- [ ] Observar visitantes, cadastros e primeiro roteiro
+- [ ] Coletar feedback de usuários reais
+- [ ] Corrigir bloqueios críticos antes de ampliar divulgação
 
-**Objetivo:** Validar produto com usuários reais
+**Objetivo:** validar o núcleo web com usuários reais
 
 ---
 
-### **ABR/2026: Lançamento Oficial** 📋 PLANEJADO
+### **DEZ/2026: Lançamento Web** 📋 PLANEJADO
 
-- [ ] Lançamento oficial (App Store + Play Store)
-- [ ] Marketing nas redes sociais
+- [ ] Landing page e SEO
 - [ ] Programa de indicação
-- [ ] Parcerias com influencers
-- [ ] Otimizações baseadas em feedback
+- [ ] Conteúdo e marketing nas redes sociais
+- [ ] Parcerias e afiliados após validação
+- [ ] Otimizações baseadas em retenção e conversão
 
-**Objetivo:** 1000+ downloads no primeiro mês
+**Objetivo:** aquisição sustentável e primeiro grupo recorrente de usuários
 
 ---
 
 ## 🏆 MÉTRICAS DE SUCESSO
 
-**Beta Testing (Mar/2026):**
+**Beta Web (NOV/2026):**
 
-- **Beta testers:** 50-100 usuários
-- **Feedback:** NPS > 50
-- **Bugs críticos:** 0
-- **Taxa de conclusão:** 80%+ completam onboarding
+- **Visitantes únicos:** acompanhar por fonte de aquisição
+- **Cadastro:** acompanhar visitantes → conta criada
+- **Primeiro roteiro:** acompanhar contas → roteiro concluído
+- **Retorno D7:** medir usuários que voltam
+- **Bugs críticos:** zero na geração e pagamento
 
-**Lançamento Oficial (Abr/2026):**
+**Lançamento Web (DEZ/2026):**
 
-- **Cadastros:** 500+ no primeiro mês
-- **Roteiros criados:** 2000+ no primeiro trimestre
-- **Retenção D7:** 40%+
-- **Retenção D30:** 20%+
-- **Conversão Premium:** 5%+
+- **Cadastros:** meta ajustada após o beta
+- **Roteiros criados:** acompanhar por usuário ativo
+- **Retenção D7:** meta ajustada após dados reais
+- **Conversão Free/Premium:** validar modelo antes de escalar
+- **Custo de IA por usuário:** manter dentro da margem planejada
 
-**Crescimento (6 meses):**
+**Depois da validação web:**
 
-- **Downloads:** 5000+
-- **Usuários ativos (MAU):** 2000+
-- **Receita MRR:** R$ 1000+
-- **Rating App Stores:** 4.5+ ⭐
+- Builds mobile via EAS
+- Closed/beta testing nas lojas
+- Recursos nativos, push e offline avançado
+- Métricas mobile passam a usar instalações, MAU e rating das lojas
 
 ---
 
@@ -1088,12 +1091,12 @@
 
 **Próximos passos:**
 
-1. 📋 Build iOS/Android via EAS
-2. 📋 Lançar beta (TestFlight/Play Store Beta)
-3. 📋 Coletar feedback de beta testers
-4. 📋 Ativar Stripe e pagamentos
-5. 📋 Preparar landing page
-6. 📋 Lançamento oficial
+1. 📋 Publicar e validar a versão web
+2. 📋 Consolidar planos, limites e preço
+3. 📋 Validar Stripe em produção
+4. 📋 Preparar landing page, compartilhamento e SEO
+5. 📋 Construir o beta web com usuários reais
+6. 📋 Retomar builds mobile depois da validação web
 
 **Versão Atual:** v1.0.6
 **Status:** ✅ PRONTO PARA BETA TESTING

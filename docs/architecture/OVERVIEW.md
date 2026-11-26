@@ -237,7 +237,7 @@ on: [push, pull_request]
 jobs:
   test:
     - runs: MongoDB service
-    - runs: 237 testes
+    - runs: suíte automatizada atual
     - uploads: Coverage to Codecov
 ```
 

@@ -10,24 +10,15 @@
 
 O Guia do Aventureiro é um aplicativo mobile que usa Inteligência Artificial para criar roteiros de viagem personalizados em segundos. Você pode planejar, organizar, compartilhar e acompanhar seus gastos em viagens.
 
-### **O app é grátis?**
+### **A plataforma é grátis?**
 
-Sim! Temos um plano gratuito generoso. O Guia do Aventureiro oferece 3 planos:
+Sim. O primeiro lançamento terá um plano gratuito com limites claros de roteiros e gerações de IA. Também haverá um plano Premium com franquia maior para usuários que precisarem planejar viagens com mais frequência.
 
-- **Free** (Grátis): 3 roteiros ativos, 10 criações/mês com IA, sem upload de fotos
-- **Premium** (R$ 19,90/mês): 50 roteiros ativos, criações ilimitadas com IA, 20 fotos/roteiro
-- **Pro** (R$ 49,90/mês): Roteiros ilimitados, criações ilimitadas, 50 fotos/roteiro
-
-O plano gratuito é perfeito para começar e testar todas as funcionalidades!
+Os valores, limites finais e fotos incluídas serão publicados somente depois da consolidação da configuração única de planos.
 
 ### **Preciso de internet para usar?**
 
-Não necessariamente! O app possui **modo offline** que permite:
-- Visualizar roteiros já baixados
-- Adicionar gastos offline
-- Ver fotos salvas
-
-A sincronização acontece automaticamente quando você voltar online.
+O acesso principal é web e pode ser usado no navegador em dispositivos móveis ou desktop. O modo offline avançado não faz parte da primeira prioridade; o app mobile continuará disponível depois da validação da versão web.
 
 ---
 
@@ -356,20 +347,9 @@ Veja nosso [ROADMAP.md](ROADMAP.md) completo, mas algumas features planejadas:
 
 ### **Como funcionam os planos pagos?**
 
-✅ **Já disponível!**
+Os planos e limites estão sendo consolidados em uma única fonte de configuração do backend. Por isso, preço, quantidade de roteiros e gerações de IA não serão prometidos em outros documentos até serem confirmados no Stripe.
 
-**Premium (R$ 9,90/mês):**
-- 20 roteiros (vs 5 no Free)
-- 50 AI requests (vs 10 no Free)
-- 20 fotos por roteiro (vs 5 no Free)
-- Suporte prioritário
-
-**Pro (R$ 19,90/mês):**
-- Roteiros ilimitados
-- AI requests ilimitados
-- Fotos ilimitadas
-- Recursos exclusivos futuros
-- Suporte VIP
+A diretriz atual é: Free com limite mensal de IA e roteiros ativos; Premium com franquia maior e recursos adicionais. Não haverá IA ilimitada no lançamento inicial.
 
 ---
 
@@ -401,13 +381,13 @@ Não! Trate como um **guia inicial excelente**, mas sempre:
 
 ### **Quais são os planos disponíveis?**
 
-| Recurso | Free | Premium | Pro |
-|---------|------|---------|-----|
-| Roteiros | 5 | 20 | ∞ |
-| AI Requests | 10/mês | 50/mês | ∞ |
-| Fotos/roteiro | 5 | 20 | ∞ |
-| Suporte | Padrão | Prioritário | VIP |
-| Preço | Grátis | R$ 9,90/mês | R$ 19,90/mês |
+| Recurso | Free | Premium |
+|---------|------|---------|
+| Roteiros ativos | Limitado | Maior limite |
+| Gerações de IA | Limitadas por mês | Franquia maior por mês |
+| Fotos | Não incluídas no MVP | Definidas no lançamento |
+| Compartilhamento | Limitado | Disponível |
+| Preço | Grátis | Confirmado no Stripe antes do lançamento |
 
 ### **Como faço upgrade para Premium/Pro?**
 

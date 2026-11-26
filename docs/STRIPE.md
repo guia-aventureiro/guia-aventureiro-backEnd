@@ -10,7 +10,7 @@
 
 ## 📋 Visão Geral
 
-Sistema completo de pagamentos integrado com Stripe para monetizar o plano **Premium** (R$ 9,90/mês).
+Sistema completo de pagamentos integrado com Stripe para monetizar o plano **Premium**. Preço e limites finais devem ser definidos em uma única configuração antes do go-live.
 
 ### ✨ Funcionalidades
 
@@ -119,7 +119,7 @@ Sistema completo de pagamentos integrado com Stripe para monetizar o plano **Pre
    - **Name:** Guia Aventureiro Premium
    - **Description:** Acesso ilimitado a roteiros e recursos premium
    - **Pricing:** Recurring (mensal)
-   - **Price:** R$ 9,90
+   - **Price:** confirme o valor mensal escolhido para o Premium
    - **Currency:** BRL (Real Brasileiro)
 4. Salve e copie o **Price ID** (ex: `price_1AbCdEfGhIjKlMnO`)
 

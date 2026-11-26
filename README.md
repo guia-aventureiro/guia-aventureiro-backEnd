@@ -11,7 +11,11 @@
 
 ## 📱 Sobre o Projeto
 
-O **Guia do Aventureiro** é um aplicativo mobile que utiliza Inteligência Artificial para criar roteiros de viagem personalizados em segundos. Com ele, você pode planejar, organizar e compartilhar suas aventuras de forma simples e intuitiva.
+O **Guia do Aventureiro** é uma plataforma web-first que utiliza Inteligência Artificial para criar roteiros de viagem personalizados. O mesmo código compartilhado será publicado na web agora e poderá ser distribuído como aplicativo mobile depois.
+
+**Direção atual:** web-first.
+
+A proposta principal é: criar um roteiro personalizado, ajustar dias e atividades e acompanhar os gastos da viagem em um só lugar.
 
 ### ✨ Features Principais
 
@@ -22,7 +26,7 @@ O **Guia do Aventureiro** é um aplicativo mobile que utiliza Inteligência Arti
 - 🌍 **Explorar:** Descubra roteiros de outros viajantes
 - ⭐ **Avaliações:** Sistema completo de reviews e comentários
 - 🏆 **Gamificação:** 20 conquistas e sistema de níveis
-- 📱 **Modo Offline:** Cache e sincronização automática
+- 📱 **Web e Mobile:** Base compartilhada com adaptações por plataforma
 - 🌓 **Temas:** Modo claro e escuro
 - 🎓 **Tutorial Híbrido:** Onboarding + tooltips contextuais inteligentes
 - 🔐 **Segurança:** Rate limiting, validações, autenticação JWT
@@ -309,35 +313,36 @@ GET    /api/achievements/stats   # Estatísticas
 
 ## 📊 Status do Projeto
 
-### **MVP Completo ✅ (20/20 features)**
+### **MVP Web-first — núcleo priorizado**
 
 - ✅ Autenticação e perfis
 - ✅ Geração de roteiros com IA (Groq)
-- ✅ Upload de fotos
 - ✅ Sistema de orçamento
-- ✅ Modo offline
-- ✅ Avaliações e compartilhamento
-- ✅ Explorar roteiros públicos
-- ✅ Gamificação
+- ✅ Compartilhamento de roteiros
+- ✅ Assinatura e limites de uso
 - ✅ Temas claro/escuro
 - ✅ Tutorial híbrido (onboarding + tooltips)
-- ✅ Segurança completa
+- ✅ Segurança e CI automatizado
+
+Recursos mobile-first e avançados, como push, câmera nativa, modo offline completo e mapas interativos, ficam fora da primeira entrega web enquanto não forem validados pela retenção dos usuários.
 
 ### **Próximas Features (Roadmap)**
 
 📋 [ROADMAP.md](ROADMAP.md) - Planejamento completo
 
-**Versão 1.1 (30 dias):**
+**Próxima etapa:**
 
-- Orçamento detalhado com gráficos
-- Mapa interativo
-- Notificações push
+- Publicação web e testes em browsers reais
+- Consolidação de planos e limites
+- Proteção contra consumo excessivo de IA
+- Validação ponta a ponta do Stripe
+- Landing page, aquisição orgânica e compartilhamento
 
-**Versão 2.0 (90 dias):**
+**Depois da validação web:**
 
-- Evolução do plano Premium (atual: R$ 19,90/mês)
-- Afiliações (Booking, Decolar)
-- Features avançadas
+- Builds mobile e beta nas lojas
+- Push notifications e recursos nativos
+- Afiliações e features avançadas
 
 ---
 
@@ -348,7 +353,7 @@ GET    /api/achievements/stats   # Estatísticas
 ```bash
 cd automation
 npm install  # Primeira vez
-npm test     # Roda todos os testes (237 testes em 16 suites)
+npm test     # Roda todos os testes configurados no repositório
 
 # Scripts úteis
 npm run test:cleanup      # Verificar se banco está limpo
@@ -359,10 +364,10 @@ npm run test:coverage     # Cobertura de código
 
 **Estatísticas:**
 
-- ✅ **237 testes** em 16 suites
-- ✅ **223 passando** (94.1%)
-- ⏭️ **14 skipped** (funcionalidades não implementadas)
-- ✅ **16/16 suites passando** (100%)
+- ✅ CI ativo no repositório
+- ✅ Cobertura de API de autenticação, roteiros, assinatura e recursos
+- ✅ Build web validado localmente
+- ⏭️ Alguns testes antigos podem permanecer ignorados até serem revisados
 - ⏱️ **~50 segundos** de execução
 - 🧹 **Limpeza automática** de dados após cada execução
 - 🔒 **Testes de segurança** incluídos
@@ -465,7 +470,7 @@ Contribuições são bem-vindas! Por favor:
 
 ### v1.0.6 (19/02/2026)
 
-- 🧪 **237 testes** implementados e 94.1% passando
+- 🧪 Suite automatizada ativa no CI; consultar o workflow para o resultado atual
 - ✅ Sistema de testes completo (16 suites, 100% independentes)
 - 🔧 Correções no backend (colaboradores, perfil, IA)
 - 📚 Documentação consolidada (docs/INDEX.md)

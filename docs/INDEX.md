@@ -131,10 +131,11 @@ docs/
 
 ## 📊 Status do Projeto
 
-- **Backend**: ✅ Produção (Node.js + MongoDB + Stripe)
-- **Mobile**: ✅ Produção (React Native + Expo)
-- **Testes**: ✅ CI automatizado; consultar o workflow para o resultado atual
-- **Documentação**: ✅ Índice consolidado; documentos históricos em `archive/`
+- **Backend**: produção (Node.js + MongoDB + Stripe)
+- **Web**: prioridade atual; Expo export validado localmente
+- **Mobile**: base compartilhada pronta para builds posteriores
+- **Testes**: CI e QA web em consolidação
+- **Documentação**: índice ativo consolidado; documentos históricos em `archive/`
 
 ---
 

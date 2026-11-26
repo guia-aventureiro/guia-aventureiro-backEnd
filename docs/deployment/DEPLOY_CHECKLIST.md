@@ -1,5 +1,8 @@
 # 🚀 Deploy e Produção - Guia Completo
 
+> **Status atual:** prioridade web-first. Fluxos iOS/Android desta página ficam
+> como referência futura; antes do lançamento, seguir o checklist web do MVP.
+
 **Última Atualização:** 19/02/2026
 
 ---

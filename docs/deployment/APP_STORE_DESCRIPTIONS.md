@@ -1,5 +1,9 @@
 # App Store & Play Store - Textos Prontos
 
+> **Status:** referência futura. O lançamento atual é web-first.
+> Os preços, planos e limites nesta página podem estar desatualizados até serem
+> consolidados em uma única configuração do backend. Não usar para submissão agora.
+
 ## 📱 App Store (iOS)
 
 ### Nome do App
