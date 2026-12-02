@@ -73,9 +73,13 @@ app.use(xss());
 
 // CORS com whitelist - Aceitar apenas origens autorizadas em produção
 const normalizeOrigin = (value) => value.trim().replace(/\/+$/, '');
+const productionWebOrigins = [
+  'https://guia-aventureiro-web.vercel.app',
+  'https://guiaaventureiro.app',
+];
 const allowedOrigins =
   process.env.NODE_ENV === 'production'
-    ? [process.env.FRONTEND_URL, process.env.WEB_APP_URL]
+    ? [...productionWebOrigins, process.env.FRONTEND_URL, process.env.WEB_APP_URL]
         .flatMap((value) => (value || '').split(','))
         .map(normalizeOrigin)
         .filter(Boolean)
