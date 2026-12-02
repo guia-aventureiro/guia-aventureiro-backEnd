@@ -72,13 +72,19 @@ app.use(mongoSanitize());
 app.use(xss());
 
 // CORS com whitelist - Aceitar apenas origens autorizadas em produção
+const normalizeOrigin = (value) => value.trim().replace(/\/+$/, '');
 const allowedOrigins =
   process.env.NODE_ENV === 'production'
-    ? (process.env.FRONTEND_URL || '')
-        .split(',')
-        .map((url) => url.trim())
+    ? [process.env.FRONTEND_URL, process.env.WEB_APP_URL]
+        .flatMap((value) => (value || '').split(','))
+        .map(normalizeOrigin)
         .filter(Boolean)
+        .filter((origin, index, origins) => origins.indexOf(origin) === index)
     : true; // Em desenvolvimento, permite qualquer origem
+
+if (process.env.NODE_ENV === 'production') {
+  console.info(`CORS allowed origins: ${allowedOrigins.join(', ') || '(none configured)'}`);
+}
 
 app.use(
   cors({
@@ -92,7 +98,7 @@ app.use(
       }
 
       // Em produção: valida contra whitelist (se configurado)
-      if (allowedOrigins.includes(origin)) {
+      if (allowedOrigins.includes(normalizeOrigin(origin))) {
         callback(null, true);
       } else {
         callback(new Error('Origem não permitida pelo CORS'));
