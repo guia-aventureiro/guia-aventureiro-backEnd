@@ -7,21 +7,25 @@
 ## 📱 App Store (iOS)
 
 ### Nome do App
+
 ```
 Guia do Aventureiro
 ```
 
 ### Subtítulo (30 caracteres)
+
 ```
 Roteiros de viagem com IA
 ```
 
 ### Descrição Curta (Promotional Text - 170 caracteres)
+
 ```
 Roteiros personalizados com IA, chat colaborativo, mapas, orçamento e muito mais! Transforme suas viagens com tecnologia. 🌍✈️
 ```
 
 ### Descrição Completa (4000 caracteres max)
+
 ```
 🌍 PLANEJE SUA PRÓXIMA AVENTURA COM IA
 
@@ -121,11 +125,13 @@ BAIXE AGORA e transforme suas viagens! 🚀
 ```
 
 ### Palavras-chave (100 caracteres max)
+
 ```
 viagem,roteiro,turismo,IA,aventura,férias,planejamento,orçamento,destinos,mochilão
 ```
 
 ### Categoria
+
 ```
 Primária: Viagens (Travel)
 Secundária: Produtividade (Productivity)
@@ -136,16 +142,19 @@ Secundária: Produtividade (Productivity)
 ## 🤖 Google Play Store (Android)
 
 ### Nome do App
+
 ```
 Guia do Aventureiro - Roteiros com IA
 ```
 
 ### Descrição Curta (80 caracteres)
+
 ```
 Crie roteiros de viagem com IA. Gerencie orçamento e salve memórias! 🌍✈️
 ```
 
 ### Descrição Completa (4000 caracteres max)
+
 ```
 🌍 PLANEJE VIAGENS INCRÍVEIS COM INTELIGÊNCIA ARTIFICIAL
 
@@ -227,6 +236,7 @@ BAIXE GRÁTIS e comece a planejar sua próxima aventura agora! 🎒
 ```
 
 ### Categoria
+
 ```
 Viagens e local (Travel & Local)
 ```
@@ -236,21 +246,25 @@ Viagens e local (Travel & Local)
 ## 🇺🇸 English Version (App Store)
 
 ### Name
+
 ```
 Adventure Guide - AI Travel Planner
 ```
 
 ### Subtitle (30 chars)
+
 ```
 AI-powered travel itineraries
 ```
 
 ### Short Description (170 chars)
+
 ```
 Create personalized travel itineraries in seconds with AI. Manage budgets, save photos, and explore amazing destinations worldwide! 🌍✈️
 ```
 
 ### Full Description
+
 ```
 🌍 PLAN YOUR NEXT ADVENTURE WITH AI
 
@@ -322,6 +336,7 @@ DOWNLOAD NOW and transform your travels with AI! 🚀
 ```
 
 ### Keywords
+
 ```
 travel,itinerary,tourism,AI,adventure,vacation,planning,budget,destinations,trip
 ```
@@ -331,6 +346,7 @@ travel,itinerary,tourism,AI,adventure,vacation,planning,budget,destinations,trip
 ## 📊 Notas para Preenchimento
 
 ### App Store Connect
+
 1. **Screenshots necessários:**
    - iPhone 6.7" (iPhone 14 Pro Max): 3-10 screenshots
    - iPhone 6.5" (iPhone 11 Pro Max): 3-10 screenshots
@@ -344,18 +360,20 @@ travel,itinerary,tourism,AI,adventure,vacation,planning,budget,destinations,trip
    - **URL de privacidade:** https://guiaaventureiro.com/privacy
 
 3. **Review Notes:**
+
    ```
    Obrigado por revisar nosso app!
-   
+
    Credenciais de teste:
    Email: teste@guiaaventureiro.com
    Senha: Teste123!
-   
+
    O app usa IA (Groq LLaMA) para gerar roteiros de viagem.
    Funcionalidades principais: geração de roteiros, controle de orçamento, exploração de destinos.
    ```
 
 ### Google Play Console
+
 1. **Assets gráficos:**
    - Ícone: 512 x 512 px (PNG com transparência)
    - Gráfico de destaque: 1024 x 500 px
@@ -371,11 +389,12 @@ travel,itinerary,tourism,AI,adventure,vacation,planning,budget,destinations,trip
    - **Política de Privacidade:** https://guiaaventureiro.com/privacy
 
 3. **Notas para revisores:**
+
    ```
    Login de teste:
    Email: teste@guiaaventureiro.com
    Senha: Teste123!
-   
+
    O aplicativo usa IA da Groq para gerar sugestões de viagem.
    Não coletamos dados sensíveis além de email e preferências de viagem.
    ```
@@ -385,6 +404,7 @@ travel,itinerary,tourism,AI,adventure,vacation,planning,budget,destinations,trip
 ## 🎨 Dicas para Screenshots
 
 ### Telas recomendadas para capturar:
+
 1. **Tela de Login/Onboarding** - Primeira impressão
 2. **Dashboard** - Visão geral dos roteiros
 3. **Geração de Roteiro** - IA em ação
@@ -394,6 +414,7 @@ travel,itinerary,tourism,AI,adventure,vacation,planning,budget,destinations,trip
 7. **Modo Escuro** - Interface elegante
 
 ### Ferramentas para criar screenshots:
+
 - [Fastlane Snapshot](https://docs.fastlane.tools/actions/snapshot/)
 - [App Store Screenshot Generator](https://www.appstorescreenshot.com/)
 - [Figma](https://www.figma.com/) - Design mockups
@@ -403,6 +424,7 @@ travel,itinerary,tourism,AI,adventure,vacation,planning,budget,destinations,trip
 ## ✅ Checklist de Submissão
 
 ### Antes de enviar:
+
 - [ ] Testar em dispositivos reais (iPhone e Android)
 - [ ] Verificar todos os links (privacidade, termos, suporte)
 - [ ] Criar conta de teste funcional
@@ -414,6 +436,7 @@ travel,itinerary,tourism,AI,adventure,vacation,planning,budget,destinations,trip
 - [ ] Versão e build number atualizados
 
 ### Após aprovação:
+
 - [ ] Configurar Analytics
 - [ ] Preparar materiais de marketing
 - [ ] Criar contas nas redes sociais

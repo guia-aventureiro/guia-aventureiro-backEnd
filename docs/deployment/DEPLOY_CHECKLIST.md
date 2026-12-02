@@ -10,11 +10,13 @@
 ## 📋 PRÉ-REQUISITOS
 
 ### Contas Necessárias
+
 - [x] Expo Account (gratuita) - https://expo.dev
 - [ ] Apple Developer Account ($99/ano) - Para iOS
 - [ ] Google Play Console ($25 única vez) - Para Android
 
 ### Ferramentas
+
 ```bash
 npm install -g eas-cli
 eas login
@@ -165,19 +167,21 @@ Consulte [../api/FIREBASE.md](../api/FIREBASE.md) para detalhes.
 ## 📦 BUILD DO APP
 
 ### Atualizar Versões (app.json)
+
 ```json
 {
-  "version": "1.0.1",         // Incrementar
+  "version": "1.0.1", // Incrementar
   "android": {
-    "versionCode": 2          // Incrementar (inteiro)
+    "versionCode": 2 // Incrementar (inteiro)
   },
   "ios": {
-    "buildNumber": "2"        // Incrementar (string)
+    "buildNumber": "2" // Incrementar (string)
   }
 }
 ```
 
 ### Android
+
 ```bash
 # Preview (APK para testes)
 eas build --platform android --profile preview
@@ -187,6 +191,7 @@ eas build --platform android --profile production
 ```
 
 ### iOS
+
 ```bash
 # Preview (TestFlight)
 eas build --platform ios --profile preview
@@ -202,6 +207,7 @@ eas build --platform ios --profile production
 ### **Google Play Store**
 
 **Requisitos:**
+
 - [ ] Screenshots (mínimo 2) - 1080x1920px ou 1080x2340px
 - [ ] Feature Graphic (1024x500px)
 - [ ] Ícone (512x512px)
@@ -209,6 +215,7 @@ eas build --platform ios --profile production
 - [ ] Descrição curta/completa
 
 **Processo:**
+
 1. Play Console → Create App
 2. Nome: **Guia do Aventureiro**
 3. Categoria: **Travel & Local**
@@ -223,6 +230,7 @@ Consulte [APP_STORE_DESCRIPTIONS.md](APP_STORE_DESCRIPTIONS.md) para textos pron
 ### **Apple App Store**
 
 **Requisitos:**
+
 - [ ] Screenshots:
   - iPhone 6.7" (1290x2796px) - 3-10 obrigatório
   - iPhone 6.5" (1242x2688px) - 3-10 obrigatório
@@ -231,6 +239,7 @@ Consulte [APP_STORE_DESCRIPTIONS.md](APP_STORE_DESCRIPTIONS.md) para textos pron
 - [ ] Descrição, Keywords
 
 **Processo:**
+
 1. App Store Connect → New App
 2. Nome: **Guia do Aventureiro**
 3. Bundle ID: `com.guiaaventureiro.app`
@@ -246,6 +255,7 @@ Consulte [APP_STORE_DESCRIPTIONS.md](./APP_STORE_DESCRIPTIONS.md).
 ## 🎬 SCREENSHOTS
 
 ### Telas Essenciais
+
 1. Onboarding/Welcome
 2. Dashboard com roteiros
 3. Gerar roteiro (IA em ação)
@@ -255,10 +265,12 @@ Consulte [APP_STORE_DESCRIPTIONS.md](./APP_STORE_DESCRIPTIONS.md).
 7. Perfil com conquistas
 
 ### Tamanhos Android
+
 - Phone: 1080x1920px ou 1080x2340px (mínimo 2)
 - Tablet: opcional
 
 ### Tamanhos iOS
+
 - 6.7" iPhone: 1290x2796px (iPhone 14/15 Pro Max)
 - 6.5" iPhone: 1242x2688px (iPhone 11/XS Max)
 
@@ -269,17 +281,20 @@ Use esta própria seção de screenshots como guia detalhado.
 ## 🔄 UPDATES (OTA)
 
 ### Publish Update sem Rebuild
+
 ```bash
 # Atualizar JS/assets sem nova build
 eas update --branch production --message "Correção de bugs"
 ```
 
 **Quando usar OTA:**
+
 - ✅ Correção bugs JS
 - ✅ Mudanças UI
 - ✅ Atualização textos
 
 **Quando NÃO usar (precisa rebuild):**
+
 - ❌ Mudança dependências nativas
 - ❌ Mudança app.json (permissions)
 - ❌ Novo SDK Expo
@@ -295,12 +310,14 @@ eas update --branch production --message "Correção de bugs"
 3. Save
 
 **URLs geradas:**
+
 ```
 https://<usuario>.github.io/<repo>/docs/privacy.html
 https://<usuario>.github.io/<repo>/docs/terms.html
 ```
 
 ### Alternativa: Render Static Site
+
 - Render.com → New Static Site
 - Conectar GitHub repo
 - Publish Directory: `docs`
@@ -310,17 +327,20 @@ https://<usuario>.github.io/<repo>/docs/terms.html
 ## 🛠️ TROUBLESHOOTING
 
 ### Eventos Firebase não aparecem
+
 - ✅ Verificar `google-services.json` na raiz
 - ✅ Fazer rebuild (`expo run:android/ios`)
 - ✅ Aguardar até 24h (processamento)
 - ✅ Usar DebugView para tempo real
 
 ### Build EAS falha
+
 - ✅ Verificar credenciais Apple/Google
 - ✅ Verificar `eas.json`
 - ✅ Limpar cache: `eas build --clear-cache`
 
 ### Backend não responde em produção
+
 - ✅ Verificar logs no Render Dashboard
 - ✅ Testar `/health` endpoint
 - ✅ Verificar variáveis de ambiente
@@ -331,12 +351,14 @@ https://<usuario>.github.io/<repo>/docs/terms.html
 ## 📊 MONITORAMENTO PÓS-LANÇAMENTO
 
 ### Métricas Importantes
+
 - **Retenção**: D1, D7, D30
 - **Engagement**: Tempo sessão, roteiros criados
 - **Conversão**: Cadastro → Primeiro roteiro
 - **Erros**: Taxa de crashes, erros de rede
 
 ### Dashboards
+
 - Firebase Analytics → Dashboard
 - Render.com → Metrics (CPU, Memory, Response Time)
 - MongoDB Atlas → Metrics (Connections, Operations)

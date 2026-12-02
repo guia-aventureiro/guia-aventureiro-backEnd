@@ -146,6 +146,7 @@ if (itinerary.userId.toString() !== req.user._id.toString()) {
 ## 📊 Modelo de Dados
 
 ### User
+
 ```javascript
 {
   _id: ObjectId,
@@ -163,6 +164,7 @@ if (itinerary.userId.toString() !== req.user._id.toString()) {
 ```
 
 ### Itinerary
+
 ```javascript
 {
   _id: ObjectId,
@@ -215,6 +217,7 @@ node backend/scripts/healthCheck.js
 ```
 
 Verifica:
+
 - ✅ MongoDB connection
 - ✅ Stripe API
 - ✅ Cloudinary API

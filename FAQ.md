@@ -58,6 +58,7 @@ Use o botão **"Rever Tutorial"** em Perfil → Configurações para resetar tod
 ### **Como funciona a IA?**
 
 Usamos Groq AI (modelo Llama 3.3 70B) para gerar roteiros personalizados. A IA analisa:
+
 - Seu destino
 - Número de dias
 - Orçamento disponível
@@ -69,6 +70,7 @@ E cria um roteiro completo com atividades, horários, locais e custos estimados.
 ### **Os roteiros são precisos?**
 
 A IA é muito boa, mas sempre recomendamos **verificar informações** como:
+
 - Horários de funcionamento
 - Preços atualizados
 - Necessidade de reservas
@@ -79,6 +81,7 @@ Tratamos a IA como um "guia inicial" que você pode personalizar.
 ### **Posso editar o roteiro gerado?**
 
 Sim! Todos os roteiros podem ser editados:
+
 - Adicionar/remover atividades
 - Mudar horários
 - Ajustar orçamento
@@ -87,8 +90,9 @@ Sim! Todos os roteiros podem ser editados:
 ### **Quantos roteiros posso criar?**
 
 Depende do seu plano:
+
 - **Free**: 5 roteiros
-- **Premium**: 20 roteiros  
+- **Premium**: 20 roteiros
 - **Pro**: Ilimitado
 
 Você pode fazer upgrade a qualquer momento se precisar de mais!
@@ -100,11 +104,13 @@ Você pode fazer upgrade a qualquer momento se precisar de mais!
 ### **Como funciona o orçamento?**
 
 Quando você gera um roteiro, a IA calcula automaticamente um **orçamento estimado** baseado em:
+
 - Nível de orçamento escolhido (econômico, médio, luxo)
 - Número de dias
 - Destino
 
 Durante a viagem, você pode adicionar **gastos reais** por categoria:
+
 - 🏨 Hospedagem
 - 🍽️ Alimentação
 - 🚗 Transporte
@@ -118,11 +124,11 @@ Por padrão, em **Reais (R$)**. No futuro, adicionaremos suporte a outras moedas
 
 ### **Qual a diferença entre os níveis de orçamento?**
 
-| Nível | Custo/Dia | Perfil |
-|-------|-----------|--------|
-| Econômico | R$ 300 | Albergues, transporte público, comida local |
-| Médio | R$ 650 | Hotéis 3-4★, mix transporte, restaurantes variados |
-| Luxo | R$ 1.450 | Hotéis 5★, carros, restaurantes premium |
+| Nível     | Custo/Dia | Perfil                                             |
+| --------- | --------- | -------------------------------------------------- |
+| Econômico | R$ 300    | Albergues, transporte público, comida local        |
+| Médio     | R$ 650    | Hotéis 3-4★, mix transporte, restaurantes variados |
+| Luxo      | R$ 1.450  | Hotéis 5★, carros, restaurantes premium            |
 
 ### **Posso alterar o orçamento depois de criar?**
 
@@ -155,6 +161,7 @@ Apenas se você tornar o roteiro **público**. Roteiros privados têm fotos vis�
 ### **O que é a aba "Explorar"?**
 
 Um feed de roteiros **públicos** compartilhados por outros usuários. Você pode:
+
 - Descobrir novos destinos
 - Ver roteiros em alta
 - Curtir e salvar roteiros
@@ -175,6 +182,7 @@ Ao criar/editar um roteiro, ative a opção **"Tornar público"**. Seu nome e fo
 ### **Como avaliar um roteiro?**
 
 Após concluir uma viagem, você pode avaliar de 1-5 estrelas e adicionar:
+
 - Comentário
 - Fotos da viagem
 - Melhor experiência
@@ -184,6 +192,7 @@ Após concluir uma viagem, você pode avaliar de 1-5 estrelas e adicionar:
 ### **Posso compartilhar um roteiro?**
 
 Sim! Você pode compartilhar via:
+
 - WhatsApp
 - Link direto
 - Copiar link
@@ -198,6 +207,7 @@ O link permite que qualquer pessoa veja o roteiro, mesmo sem ter o app instalado
 ### **O que são conquistas?**
 
 São badges (medalhas) que você desbloqueia ao usar o app:
+
 - Criar primeiro roteiro
 - Viajar para 5 países diferentes
 - Adicionar 50 fotos
@@ -207,6 +217,7 @@ São badges (medalhas) que você desbloqueia ao usar o app:
 ### **Como funciona o sistema de níveis?**
 
 Cada ação no app ganha **XP (experiência)**:
+
 - Criar roteiro: +50 XP
 - Completar viagem: +100 XP
 - Adicionar avaliação: +30 XP
@@ -221,6 +232,7 @@ Conforme você sobe de nível, desbloqueia novas conquistas e badges especiais.
 ### **Meus dados estão seguros?**
 
 Sim! Implementamos:
+
 - Criptografia de senhas (bcrypt)
 - Comunicação HTTPS
 - Tokens JWT para autenticação
@@ -285,11 +297,12 @@ Perfeitamente! A IA foi treinada para entender preferências em português e ger
 
 Clique em **"Esqueci minha senha"** na tela de login e siga as instruções por e-mail.
 
-*(Funcionalidade de reset de senha em desenvolvimento)*
+_(Funcionalidade de reset de senha em desenvolvimento)_
 
 ### **A IA não está gerando roteiros**
 
 Verifique se:
+
 - Você tem internet (IA requer conexão)
 - Preencheu todos os campos obrigatórios
 - Esperou 1-3 segundos (IA pode demorar um pouco)
@@ -317,6 +330,7 @@ Respondemos em até 24-48 horas (dias úteis).
 ### **Como reportar um bug?**
 
 Envie por e-mail para **bugs@guiaaventureiro.com** com:
+
 - Descrição do problema
 - Passos para reproduzir
 - Screenshot (se possível)
@@ -335,11 +349,13 @@ Adoramos sugestões! Envie para **ideias@guiaaventureiro.com** ou vote em featur
 Veja nosso [ROADMAP.md](ROADMAP.md) completo, mas algumas features planejadas:
 
 **Versão 1.1 (1-2 meses):**
+
 - Gráficos de orçamento detalhados
 - Mapa interativo com pontos do roteiro
 - Notificações push
 
 **Versão 2.0 (futura):**
+
 - Integração com Booking/Airbnb para reservas
 - Integração com calendário
 - Marketplace de guias locais
@@ -370,6 +386,7 @@ Sim! Funciona perfeitamente para ambos. A IA conhece destinos brasileiros (Rio, 
 ### **Devo confiar 100% no roteiro da IA?**
 
 Não! Trate como um **guia inicial excelente**, mas sempre:
+
 - Verifique horários e preços
 - Pesquise reviews de locais sugeridos
 - Adapte ao seu gosto pessoal
@@ -381,13 +398,13 @@ Não! Trate como um **guia inicial excelente**, mas sempre:
 
 ### **Quais são os planos disponíveis?**
 
-| Recurso | Free | Premium |
-|---------|------|---------|
-| Roteiros ativos | Limitado | Maior limite |
-| Gerações de IA | Limitadas por mês | Franquia maior por mês |
-| Fotos | Não incluídas no MVP | Definidas no lançamento |
-| Compartilhamento | Limitado | Disponível |
-| Preço | Grátis | Confirmado no Stripe antes do lançamento |
+| Recurso          | Free                 | Premium                                  |
+| ---------------- | -------------------- | ---------------------------------------- |
+| Roteiros ativos  | Limitado             | Maior limite                             |
+| Gerações de IA   | Limitadas por mês    | Franquia maior por mês                   |
+| Fotos            | Não incluídas no MVP | Definidas no lançamento                  |
+| Compartilhamento | Limitado             | Disponível                               |
+| Preço            | Grátis               | Confirmado no Stripe antes do lançamento |
 
 ### **Como faço upgrade para Premium/Pro?**
 
@@ -403,6 +420,7 @@ Sim! Sem multas ou taxas. Você mantém acesso até o final do período pago.
 ### **O que acontece se eu cancelar?**
 
 Você volta para o plano Free, mas:
+
 - Seus roteiros existentes são mantidos (mas você não pode criar novos além do limite)
 - Fotos e dados são preservados
 - Você pode reativar quando quiser
@@ -415,5 +433,5 @@ Entre em contato: suporte@guiaaventureiro.com
 
 ---
 
-**Atualizado em:** 19/02/2026  
+**Atualizado em:** 19/02/2026
 **Versão do App:** 1.0.6
