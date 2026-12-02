@@ -30,11 +30,11 @@ services:
       - key: CLOUDINARY_API_SECRET
         sync: false
       - key: FRONTEND_URL
-        sync: false
+        value: https://guia-aventureiro-web.vercel.app
       - key: WEB_APP_URL
-        sync: false
+        value: https://guia-aventureiro-web.vercel.app
       - key: SHARE_BASE_URL
-        sync: false
+        value: https://guia-aventureiro-web.vercel.app
       - key: STRIPE_SECRET_KEY
         sync: false
       - key: STRIPE_PUBLISHABLE_KEY
