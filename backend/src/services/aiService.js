@@ -149,11 +149,40 @@ const parseJsonResponse = (content) => {
   return parsed;
 };
 
-const isPlaceholderKey = (key) =>
-  !key || key === 'your_groq_api_key_here' || key.startsWith('test-');
+const isPlaceholderKey = (key) => {
+  const normalizedKey = key?.trim().toLowerCase();
+  return (
+    !normalizedKey ||
+    normalizedKey.startsWith('test-') ||
+    [
+      'your_groq_api_key_here',
+      'your_gemini_api_key_here',
+      'sua_chave_gemini',
+      'chave_do_fallback',
+      'gsk_xxxxxxxxxxxxx',
+    ].includes(normalizedKey)
+  );
+};
+
+const logProviderFailure = (provider, error) => {
+  const providerError = error?.error || error?.response?.data?.error;
+  const responseData = error?.response?.data;
+  const details = {
+    name: error?.name,
+    status: error?.status || error?.response?.status,
+    code: error?.code || providerError?.code || responseData?.code,
+    requestId:
+      error?.headers?.['x-request-id'] || error?.response?.headers?.['x-request-id'],
+    message: String(
+      providerError?.message || responseData?.message || error?.message || 'Erro desconhecido'
+    ).slice(0, 500),
+  };
+
+  logger.error(`Falha no provedor ${provider}: ${JSON.stringify(details)}`);
+};
 
 const generateWithGroq = async (prompt) => {
-  const apiKey = process.env.GROQ_API_KEY;
+  const apiKey = process.env.GROQ_API_KEY?.trim();
   if (isPlaceholderKey(apiKey)) return null;
 
   const groq = new Groq({ apiKey });
@@ -179,7 +208,10 @@ const generateWithFallback = async (prompt) => {
   const baseUrl = process.env.AI_FALLBACK_URL?.trim();
   const apiKey = process.env.AI_FALLBACK_API_KEY?.trim();
   const model = process.env.AI_FALLBACK_MODEL?.trim();
-  if (!baseUrl || isPlaceholderKey(apiKey) || !model) return null;
+  if (!baseUrl || isPlaceholderKey(apiKey) || !model) {
+    logger.warn('Fallback de IA não configurado; defina AI_FALLBACK_URL, AI_FALLBACK_API_KEY e AI_FALLBACK_MODEL');
+    return null;
+  }
 
   const endpoint = baseUrl.replace(/\/$/, '').endsWith('/chat/completions')
     ? baseUrl
@@ -227,7 +259,7 @@ const generateItinerary = async (input) => {
       logger.info('Roteiro gerado com Groq');
       return result;
     } catch (error) {
-      logger.error('Falha no provedor Groq:', error);
+      logProviderFailure('Groq', error);
     }
   } else {
     logger.warn('GROQ_API_KEY não configurada');
@@ -241,7 +273,7 @@ const generateItinerary = async (input) => {
       return fallback;
     }
   } catch (error) {
-    logger.error('Falha no provedor de fallback:', error);
+    logProviderFailure('fallback', error);
   }
 
   const unavailableError = new Error('Nenhum provedor de IA está disponível no momento');
