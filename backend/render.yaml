@@ -24,7 +24,7 @@ services:
       - key: GROQ_API_KEY
         sync: false
       - key: GROQ_MODEL
-        value: llama-3.3-70b-versatile
+        value: qwen/qwen3.8-27b
       - key: AI_FALLBACK_URL
         value: https://generativelanguage.googleapis.com/v1beta/openai
       - key: AI_FALLBACK_API_KEY
