@@ -343,9 +343,16 @@ exports.generateItineraryWithAI = async (req, res) => {
     });
   } catch (error) {
     logger.error('Erro ao gerar roteiro com IA:', error);
-    const errorResponse = { message: 'Erro ao gerar roteiro.' };
 
-    res.status(500).json(errorResponse);
+    if (error.statusCode === 503) {
+      return res.status(503).json({
+        message:
+          'O serviço de IA está temporariamente indisponível. Tente novamente em alguns minutos.',
+        code: 'AI_PROVIDER_UNAVAILABLE',
+      });
+    }
+
+    return res.status(500).json({ message: 'Erro ao gerar roteiro.' });
   }
 };
 

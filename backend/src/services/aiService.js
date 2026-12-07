@@ -1,11 +1,7 @@
 // backend/src/services/aiService.js
 const Groq = require('groq-sdk');
+const axios = require('axios');
 const logger = require('../utils/logger');
-
-// Inicializar Groq (IA principal - Fase 1 e 2)
-const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
-});
 
 // Fallback mock caso Groq falhe
 const generateMockItinerary = ({ destination, startDate, endDate }) => {
@@ -94,25 +90,11 @@ const generateMockItinerary = ({ destination, startDate, endDate }) => {
   return { days: mockDays };
 };
 
-const generateItinerary = async ({ destination, startDate, endDate, budget, preferences }) => {
-  try {
-    const groqApiKey = process.env.GROQ_API_KEY;
-    const isTestMode = process.env.TEST_MODE === 'true' || process.env.NODE_ENV === 'test';
-    const isPlaceholderKey =
-      !groqApiKey || groqApiKey === 'your_groq_api_key_here' || groqApiKey.startsWith('test-');
+const buildPrompt = ({ destination, startDate, endDate, budget, preferences }) => {
+  const diffTime = Math.abs(new Date(endDate) - new Date(startDate));
+  const days = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
 
-    // Em testes (ou sem chave válida), nunca depender da API externa
-    if (isTestMode || isPlaceholderKey) {
-      logger.warn('⚠️  GROQ_API_KEY não configurada. Usando MOCK temporário.');
-      logger.info('📝 Configure sua chave em: https://console.groq.com/keys');
-      return generateMockItinerary({ destination, startDate, endDate });
-    }
-    logger.info('🚀 Gerando roteiro com Groq AI (Llama 3.1 70B)...');
-
-    const diffTime = Math.abs(new Date(endDate) - new Date(startDate));
-    const days = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
-
-    const prompt = `
+  return `
 Você é um especialista em planejamento de viagens. Crie um roteiro detalhado em português brasileiro para:
 
 **Destino:** ${destination.city}, ${destination.country}
@@ -153,34 +135,118 @@ Retorne APENAS um JSON válido neste formato exato:
   ]
 }
 `.trim();
+};
 
-    const completion = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile', // Modelo atualizado (dezembro 2024)
+const parseJsonResponse = (content) => {
+  const cleaned = content
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/, '')
+    .trim();
+  const parsed = JSON.parse(cleaned);
+  if (!Array.isArray(parsed.days) || parsed.days.length === 0) {
+    throw new Error('Resposta da IA não contém dias válidos');
+  }
+  return parsed;
+};
+
+const isPlaceholderKey = (key) =>
+  !key || key === 'your_groq_api_key_here' || key.startsWith('test-');
+
+const generateWithGroq = async (prompt) => {
+  const apiKey = process.env.GROQ_API_KEY;
+  if (isPlaceholderKey(apiKey)) return null;
+
+  const groq = new Groq({ apiKey });
+  const completion = await groq.chat.completions.create({
+    model: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+    messages: [
+      {
+        role: 'system',
+        content:
+          'Você é um assistente de viagens especializado em criar roteiros detalhados e otimizados. Sempre responda APENAS com JSON válido, sem texto adicional.',
+      },
+      { role: 'user', content: prompt },
+    ],
+    response_format: { type: 'json_object' },
+    temperature: 0.7,
+    max_tokens: 8000,
+  });
+
+  return parseJsonResponse(completion.choices[0].message.content);
+};
+
+const generateWithFallback = async (prompt) => {
+  const baseUrl = process.env.AI_FALLBACK_URL?.trim();
+  const apiKey = process.env.AI_FALLBACK_API_KEY?.trim();
+  const model = process.env.AI_FALLBACK_MODEL?.trim();
+  if (!baseUrl || isPlaceholderKey(apiKey) || !model) return null;
+
+  const endpoint = baseUrl.replace(/\/$/, '').endsWith('/chat/completions')
+    ? baseUrl
+    : `${baseUrl.replace(/\/$/, '')}/chat/completions`;
+
+  const response = await axios.post(
+    endpoint,
+    {
+      model,
       messages: [
         {
           role: 'system',
           content:
             'Você é um assistente de viagens especializado em criar roteiros detalhados e otimizados. Sempre responda APENAS com JSON válido, sem texto adicional.',
         },
-        {
-          role: 'user',
-          content: prompt,
-        },
+        { role: 'user', content: prompt },
       ],
       response_format: { type: 'json_object' },
       temperature: 0.7,
       max_tokens: 8000,
-    });
+    },
+    {
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      timeout: 60000,
+    }
+  );
 
-    const content = completion.choices[0].message.content;
-    logger.info('✅ Roteiro gerado com sucesso!');
+  return parseJsonResponse(response.data.choices[0].message.content);
+};
 
-    const response = JSON.parse(content);
-    return response;
-  } catch (error) {
-    logger.error('Erro ao gerar roteiro com IA:', error);
-    throw new Error('Erro ao gerar roteiro com IA: ' + error.message);
+const generateItinerary = async (input) => {
+  const isTestMode = process.env.TEST_MODE === 'true' || process.env.NODE_ENV === 'test';
+  if (isTestMode) {
+    logger.info('Usando fixture de IA apenas em ambiente de teste');
+    return generateMockItinerary(input);
   }
+
+  const groqApiKey = process.env.GROQ_API_KEY;
+  const prompt = buildPrompt(input);
+
+  if (!isPlaceholderKey(groqApiKey)) {
+    try {
+      logger.info('Gerando roteiro com Groq AI');
+      const result = await generateWithGroq(prompt);
+      logger.info('Roteiro gerado com Groq');
+      return result;
+    } catch (error) {
+      logger.error('Falha no provedor Groq:', error);
+    }
+  } else {
+    logger.warn('GROQ_API_KEY não configurada');
+  }
+
+  try {
+    logger.info('Tentando provedor de fallback configurado');
+    const fallback = await generateWithFallback(prompt);
+    if (fallback) {
+      logger.info('Roteiro gerado com provedor de fallback');
+      return fallback;
+    }
+  } catch (error) {
+    logger.error('Falha no provedor de fallback:', error);
+  }
+
+  const unavailableError = new Error('Nenhum provedor de IA está disponível no momento');
+  unavailableError.statusCode = 503;
+  throw unavailableError;
 };
 
 module.exports = {
